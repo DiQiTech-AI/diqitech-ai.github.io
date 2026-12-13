@@ -26,7 +26,7 @@
       "zh": "团匠 · TeamCraft",
       "en": "TeamCraft"
     },
-    "icon": "assets/teamcraft-logo.png",
+    "icon": "assets/teamcraft-logo-horizontal.png",
     "summary": {
       "zh": "基于 Herdr 的有状态软件团队编排技能。",
       "en": "A stateful software team orchestration skill built on Herdr."
