@@ -423,6 +423,11 @@ button:focus-visible {
   margin-bottom: 1rem;
 }
 
+.project-icon--wide {
+  width: min(100%, 12rem);
+  height: auto;
+}
+
 .project-description {
   max-width: 42rem;
   margin: 0 0 1.5rem;
@@ -942,6 +947,11 @@ button:focus-visible {
   .project-icon {
     height: 1.75rem;
     margin-bottom: 0.75rem;
+  }
+
+  .project-icon--wide {
+    width: min(100%, 9rem);
+    height: auto;
   }
 
   .project-category {

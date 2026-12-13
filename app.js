@@ -182,6 +182,16 @@ function createProject(project, index) {
     icon.alt = localized(project.name);
     icon.loading = "lazy";
     icon.decoding = "async";
+    const markWideIcon = () => {
+      if (icon.naturalWidth > 0 && icon.naturalHeight > 0 && icon.naturalWidth / icon.naturalHeight >= 2.5) {
+        icon.classList.add("project-icon--wide");
+      }
+    };
+    if (icon.complete) {
+      markWideIcon();
+    } else {
+      icon.addEventListener("load", markWideIcon);
+    }
     heading.append(icon);
   }
   const category = element("span", "project-category", localized(project.category));
