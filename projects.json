@@ -40,8 +40,9 @@
       "zh": "AI 产品工程",
       "en": "AI Product Engineering"
     },
-    "technologies": ["Python", "FastAPI", "Google ADK", "RAG"],
+    "technologies": ["Python", "FastAPI", "Google ADK", "SQLite FTS5", "RAG"],
     "access": "public",
+    "homepage": "https://diqitech.ai/flippo/",
     "url": "https://github.com/DiQiTech-AI/flippo"
   }
 ]
