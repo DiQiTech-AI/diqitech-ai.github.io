@@ -6,18 +6,18 @@
     },
     "icon": "assets/teamcraft-logo-horizontal.png",
     "summary": {
-      "zh": "基于 Herdr 的有状态软件团队编排技能。",
-      "en": "A stateful software team orchestration skill built on Herdr."
+      "zh": "基于 Herdr 的本地优先、有状态 AI 软件研发团队编排工具。",
+      "en": "A local-first, stateful AI software team orchestrator built on Herdr."
     },
     "description": {
-      "zh": "以首席工程师（CEO）智能体为核心，按需组建 CTO、开发、设计、测试等专家角色；每位成员在独立面板中携带明确角色、文件所有权范围与验收证据协作交付，团队状态持久化于 SQLite 并支持安全恢复。",
-      "en": "A chief-engineer (CEO) agent staffs CTO, developer, designer, tester, or custom specialists on demand. Every member works in its own pane with an explicit role, file-ownership scope, and acceptance evidence, while team state persists in SQLite with safe, human-in-the-loop recovery."
+      "zh": "以首席工程师（CEO）智能体为核心，按需组建 CTO、开发、设计、测试或自定义专家；支持云端与本地模型混合协作、非重叠文件所有权、只读独立验收与实时 Web 运行台（拓扑、任务依赖 DAG、里程碑同步、用量与成本节省分析）。",
+      "en": "A chief-engineer (CEO) agent staffs CTO, developer, designer, tester, or custom specialists on demand across cloud and local models. Features disjoint file ownership, read-only verification, SQLite-backed recovery, and a live Web Operations Console (topology, task DAG, milestones, and cost savings)."
     },
     "category": {
       "zh": "Agent 工作流",
       "en": "Agent Workflows"
     },
-    "technologies": ["Python", "Herdr", "SQLite", "OpenCode", "Codex"],
+    "technologies": ["Python", "Herdr", "FastAPI", "SQLite", "OpenCode", "Codex", "Claude Code", "Antigravity"],
     "access": "public",
     "url": "https://github.com/DiQiTech-AI/teamcraft"
   },
