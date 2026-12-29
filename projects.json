@@ -44,5 +44,28 @@
     "access": "public",
     "homepage": "https://diqitech.ai/flippo/",
     "url": "https://github.com/DiQiTech-AI/flippo"
+  },
+  {
+    "name": {
+      "zh": "AIQMeter · AI 智商与性能评测仪",
+      "en": "AIQMeter"
+    },
+    "icon": "assets/aiqmeter-logo-horizontal.png",
+    "summary": {
+      "zh": "跨平台（iOS / Android / Web）AI 模型速度与 5 维智商综合跑分仪。",
+      "en": "A cross-platform (iOS, Android, Web) AI model speed and 5-dimension IQ benchmark instrument."
+    },
+    "description": {
+      "zh": "基于纯 TypeScript 解耦核心层（@aiqmeter/core）与 Expo 跨端框架构建，通过真实流式测速采集 TTFT、吞吐速率与 P95 延迟，结合 5 维标准化 AIQ 题库与双轨判分机制（客观校验 + 显式授权 LLM-as-a-Judge）；支持纯本地密钥隔离、ADR-002 同口径多模型横向雷达对比与可选 Cloudflare Worker CORS 代理。",
+      "en": "Built on a decoupled pure TypeScript core (@aiqmeter/core) and Expo across iOS, Android, and Web. Measures streaming TTFT, visible-token throughput, and P95 latency alongside a standardized 5-dimension AIQ rubric (objective verifiers + consent-gated LLM-as-a-Judge), with local-only key isolation, fair ADR-002 multi-model radar comparison, and an optional Cloudflare Worker CORS proxy."
+    },
+    "category": {
+      "zh": "AI 评测工具",
+      "en": "AI Evaluation"
+    },
+    "technologies": ["TypeScript", "React Native", "Expo", "Tamagui", "SQLite", "Cloudflare Workers"],
+    "access": "public",
+    "homepage": "https://diqitech.ai/aiqmeter/",
+    "url": "https://github.com/DiQiTech-AI/aiqmeter"
   }
 ]
