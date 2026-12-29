@@ -451,6 +451,13 @@ button:focus-visible {
   font-size: 0.875rem;
 }
 
+.project-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 6.25rem;
+}
+
 .project-link {
   display: inline-flex;
   min-width: 4.5rem;
@@ -459,9 +466,15 @@ button:focus-visible {
   justify-content: center;
   border: 1px solid var(--line-strong);
   color: var(--paper);
-  padding-inline: 0.8rem;
+  padding-inline: 0.9rem;
   font-size: 0.875rem;
+  white-space: nowrap;
   transition: border-color 160ms ease, background 160ms ease;
+}
+
+.project-link--primary {
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .project-access {
@@ -968,9 +981,14 @@ button:focus-visible {
     grid-column: 2 / -1;
   }
 
+  .project-actions {
+    grid-column: 2 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
   .project-link {
-    grid-column: 3;
-    grid-row: 2;
+    min-width: 5.5rem;
   }
 
   .process-list li {

@@ -19,6 +19,7 @@
     },
     "technologies": ["Python", "Herdr", "FastAPI", "SQLite", "OpenCode", "Codex", "Claude Code", "Antigravity"],
     "access": "public",
+    "homepage": "https://diqitech.ai/teamcraft/",
     "url": "https://github.com/DiQiTech-AI/teamcraft"
   },
   {

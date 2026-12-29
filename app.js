@@ -56,6 +56,9 @@ const translations = {
     emptyCopy: "完整项目资料将在确认后发布。",
     privateAccess: "私有仓库 · 访问可能受限",
     publicAccess: "公开仓库",
+    homepageLabel: "产品页",
+    homepageAria: (name) => `打开 ${name} 产品介绍页`,
+    githubLabel: "GitHub",
     repositoryLabel: "查看",
     repositoryAria: (name) => `查看 ${name} 仓库`,
     technologyLabel: "技术",
@@ -117,6 +120,9 @@ const translations = {
     emptyCopy: "Complete project information will be published after review.",
     privateAccess: "Private repository · access may be restricted",
     publicAccess: "Public repository",
+    homepageLabel: "Product",
+    homepageAria: (name) => `Open ${name} product page`,
+    githubLabel: "GitHub",
     repositoryLabel: "View",
     repositoryAria: (name) => `View the ${name} repository`,
     technologyLabel: "Technologies",
@@ -202,7 +208,15 @@ function createProject(project, index) {
   const technologies = element("ul", "technology-list");
   const accessLabel = project.access === "public" ? copy.publicAccess : copy.privateAccess;
   const access = element("span", "project-access", accessLabel);
-  const link = element("a", "project-link", copy.repositoryLabel);
+  const actions = element("div", "project-actions");
+  const hasHomepage = /^https:\/\//.test(project.homepage || "");
+  if (hasHomepage) {
+    const homepageLink = element("a", "project-link project-link--primary", copy.homepageLabel);
+    homepageLink.href = project.homepage;
+    homepageLink.setAttribute("aria-label", copy.homepageAria(localized(project.name)));
+    actions.append(homepageLink);
+  }
+  const link = element("a", "project-link", hasHomepage ? copy.githubLabel : copy.repositoryLabel);
 
   heading.append(category, title, summary);
   technologies.setAttribute("aria-label", copy.technologyLabel);
@@ -219,7 +233,8 @@ function createProject(project, index) {
     link.href = "https://github.com/DiQiTech-AI";
   }
   link.setAttribute("aria-label", copy.repositoryAria(localized(project.name)));
-  article.append(number, heading, content, link);
+  actions.append(link);
+  article.append(number, heading, content, actions);
   return article;
 }
 
