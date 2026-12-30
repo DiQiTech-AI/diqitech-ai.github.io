@@ -8,18 +8,19 @@ const translations = {
     menuOpen: "打开菜单",
     menuClose: "关闭菜单",
     navLabel: "主导航",
-    navWork: "项目",
+    navWork: "产品",
     navApproach: "方法",
     navAbout: "公司",
     navCollaborate: "协作",
     languageLabel: "Switch to English",
     heroTitle: "把 AI 能力，\n变成可用的产品。",
-    heroCopy: "从问题定义到可靠交付，我们设计并实现清晰、可验证、可持续演进的 AI 产品。",
+    heroCopy: "从问题定义到可靠交付，我们设计并实现清晰、可验证、面向真实工作流的 AI 软件产品。",
     seeWork: "查看项目",
+    seeApproach: "工程方法",
     githubCta: "GitHub 组织",
     statementTitle: "产品价值，来自系统设计。\n模型只是其中一层。",
     statementCopy: "我们把数据、模型、工具、界面与评估放进同一条工程链路，让智能能力有来源、有边界，也有清晰的用户体验。",
-    workTitle: "项目实践",
+    workTitle: "核心产品",
     workIntro: "聚焦信息检索、Agent 工作流与可验证输出的产品工程。",
     portfolioNote: "其他项目资料正在核对，将在确认后陆续补充。",
     approachTitle: "从不确定性出发，\n向可验证结果推进。",
@@ -56,9 +57,9 @@ const translations = {
     emptyCopy: "完整项目资料将在确认后发布。",
     privateAccess: "私有仓库 · 访问可能受限",
     publicAccess: "公开仓库",
-    homepageLabel: "产品页",
+    homepageLabel: "产品介绍页 →",
     homepageAria: (name) => `打开 ${name} 产品介绍页`,
-    githubLabel: "GitHub",
+    githubLabel: "GitHub ↗",
     repositoryLabel: "查看",
     repositoryAria: (name) => `查看 ${name} 仓库`,
     technologyLabel: "技术",
@@ -72,18 +73,19 @@ const translations = {
     menuOpen: "Open menu",
     menuClose: "Close menu",
     navLabel: "Primary navigation",
-    navWork: "Work",
+    navWork: "Products",
     navApproach: "Approach",
     navAbout: "Company",
     navCollaborate: "Collaborate",
     languageLabel: "Switch to Chinese",
-    heroTitle: "Turn AI capability\ninto a product people can use.",
-    heroCopy: "From problem framing to reliable delivery, we design and build AI products that are clear, verifiable, and made to evolve.",
+    heroTitle: "Turn AI capability\ninto products people can use.",
+    heroCopy: "From problem framing to reliable delivery, we build clear, verifiable AI software products engineered to run in real workflows.",
     seeWork: "View work",
-    githubCta: "GitHub organization",
+    seeApproach: "How we build",
+    githubCta: "GitHub Organization",
     statementTitle: "Product value comes from system design.\nThe model is one layer.",
     statementCopy: "We connect data, models, tools, interfaces, and evaluation in one engineering path—giving intelligence a source, clear boundaries, and a coherent user experience.",
-    workTitle: "Selected work",
+    workTitle: "Featured products",
     workIntro: "Product engineering across information retrieval, agent workflows, and verifiable outputs.",
     portfolioNote: "Additional project profiles are being verified and will be added as they are confirmed.",
     approachTitle: "Start with uncertainty.\nMove toward evidence.",
@@ -120,9 +122,9 @@ const translations = {
     emptyCopy: "Complete project information will be published after review.",
     privateAccess: "Private repository · access may be restricted",
     publicAccess: "Public repository",
-    homepageLabel: "Product",
+    homepageLabel: "Product Page →",
     homepageAria: (name) => `Open ${name} product page`,
-    githubLabel: "GitHub",
+    githubLabel: "GitHub ↗",
     repositoryLabel: "View",
     repositoryAria: (name) => `View the ${name} repository`,
     technologyLabel: "Technologies",
@@ -180,16 +182,19 @@ function element(tagName, className, text) {
 function createProject(project, index) {
   const copy = translations[state.language];
   const article = element("article", "project-item");
-  const number = element("span", "project-number", String(index + 1).padStart(2, "0"));
-  const heading = element("div", "project-heading");
+  const cardTop = element("div", "project-card-top");
   if (project.icon) {
+    const logoPlate = element(
+      "div",
+      project.iconTheme === "dark" ? "project-logo-plate project-logo-plate--dark" : "project-logo-plate",
+    );
     const icon = element("img", "project-icon");
     icon.src = project.icon;
     icon.alt = localized(project.name);
-    icon.loading = "lazy";
+    icon.loading = index < 3 ? "eager" : "lazy";
     icon.decoding = "async";
     const markWideIcon = () => {
-      if (icon.naturalWidth > 0 && icon.naturalHeight > 0 && icon.naturalWidth / icon.naturalHeight >= 2.5) {
+      if (icon.naturalWidth > 0 && icon.naturalHeight > 0 && icon.naturalWidth / icon.naturalHeight >= 2.2) {
         icon.classList.add("project-icon--wide");
       }
     };
@@ -198,14 +203,30 @@ function createProject(project, index) {
     } else {
       icon.addEventListener("load", markWideIcon);
     }
-    heading.append(icon);
+    logoPlate.append(icon);
+    cardTop.append(logoPlate);
   }
+  const metaPills = element("div", "project-meta-pills");
   const category = element("span", "project-category", localized(project.category));
+  const number = element("span", "project-number", String(index + 1).padStart(2, "0"));
+  metaPills.append(category, number);
+  cardTop.append(metaPills);
+
+  const heading = element("div", "project-heading");
   const title = element("h3", "project-title", localized(project.name));
   const summary = element("p", "project-summary", localized(project.summary));
+  heading.append(title, summary);
+
   const content = element("div", "project-content");
   const description = element("p", "project-description", localized(project.description));
   const technologies = element("ul", "technology-list");
+  technologies.setAttribute("aria-label", copy.technologyLabel);
+  (project.technologies || []).forEach((technology) => {
+    technologies.append(element("li", "", technology));
+  });
+  content.append(description, technologies);
+
+  const footer = element("div", "project-footer");
   const accessLabel = project.access === "public" ? copy.publicAccess : copy.privateAccess;
   const access = element("span", "project-access", accessLabel);
   const actions = element("div", "project-actions");
@@ -217,14 +238,6 @@ function createProject(project, index) {
     actions.append(homepageLink);
   }
   const link = element("a", "project-link", hasHomepage ? copy.githubLabel : copy.repositoryLabel);
-
-  heading.append(category, title, summary);
-  technologies.setAttribute("aria-label", copy.technologyLabel);
-  (project.technologies || []).forEach((technology) => {
-    technologies.append(element("li", "", technology));
-  });
-  content.append(description, technologies, access);
-
   if (/^https:\/\//.test(project.url || "")) {
     link.href = project.url;
     link.target = "_blank";
@@ -234,7 +247,9 @@ function createProject(project, index) {
   }
   link.setAttribute("aria-label", copy.repositoryAria(localized(project.name)));
   actions.append(link);
-  article.append(number, heading, content, actions);
+  footer.append(access, actions);
+
+  article.append(cardTop, heading, content, footer);
   return article;
 }
 

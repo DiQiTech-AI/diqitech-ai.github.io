@@ -28,6 +28,7 @@
       "en": "AIQMeter"
     },
     "icon": "assets/aiqmeter-logo-horizontal.png",
+    "iconTheme": "dark",
     "summary": {
       "zh": "跨平台（iOS / Android / Web）AI 模型速度与 5 维智商综合跑分仪。",
       "en": "A cross-platform (iOS, Android, Web) AI model speed and 5-dimension IQ benchmark instrument."
@@ -56,8 +57,8 @@
       "en": "A single-document RAG workspace with verifiable evidence."
     },
     "description": {
-      "zh": "面向 PDF 与 Markdown 分析的概念验证产品，在同一界面呈现回答、结构化报告、来源证据与运行轨迹。",
-      "en": "A proof-of-concept product for PDF and Markdown analysis, bringing answers, structured reports, source evidence, and execution traces into one interface."
+      "zh": "面向单份 PDF 与 UTF-8 Markdown 文档的可验证 RAG 工作台，按不可变版本构建 SQLite FTS5 + 向量 RRF 混合索引，服务端直接从原文重建引文，支持离线 Demo、Gemini 与本地 Unsloth，并保留完整 JSONL 运行轨迹。",
+      "en": "A verifiable RAG workspace for single PDF and UTF-8 Markdown documents. Builds immutable versioned SQLite FTS5 + vector RRF hybrid indexes, reconstructs citations server-side from saved source passages, supports offline Demo, Gemini, and local Unsloth models, and records complete JSONL traces."
     },
     "category": {
       "zh": "AI 产品工程",
